@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul Oracle Transmission — The Savage Sage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0a0a0a; }
+
+.form-wrap {
+  background: #0a0a0a;
+  color: #f5f0e8;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 21px;
+  line-height: 1.8;
+  padding-bottom: 6rem;
+}
+
+/* COVER */
+.cover {
+  padding: 5rem 3rem 4rem;
+  text-align: center;
+  border-bottom: 1px solid #3a3a3a;
+}
+.cover-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  letter-spacing: .35em;
+  color: #aaa;
+  margin-bottom: 1.5rem;
+}
+.cover-title {
+  font-size: clamp(42px, 6vw, 64px);
+  font-weight: 400;
+  letter-spacing: .12em;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.cover-sub {
+  font-size: 22px;
+  font-weight: 400;
+  font-style: normal;
+  color: #bbb;
+  margin-bottom: 2.5rem;
+}
+.cover-rule {
+  color: #555;
+  font-size: 22px;
+  letter-spacing: .5em;
+  margin-bottom: 2.5rem;
+}
+.cover-intro {
+  font-size: 21px;
+  font-style: normal;
+  color: #ccc;
+  line-height: 2;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* BODY */
+.body { max-width: 740px; margin: 0 auto; padding: 0 2.5rem; }
+
+/* SECTION */
+.section { border-top: 1px solid #3a3a3a; padding: 4rem 0 1rem; }
+.sec-num {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: .3em;
+  color: #777;
+  margin-bottom: .5rem;
+}
+.sec-title {
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: .06em;
+  color: #ffffff;
+  margin-bottom: .8rem;
+  line-height: 1.2;
+}
+.sec-desc {
+  font-size: 18px;
+  font-style: normal;
+  color: #bbb;
+  line-height: 1.9;
+  margin-bottom: 2.5rem;
+  padding-left: 1.2rem;
+  border-left: 2px solid #3a3a3a;
+}
+
+/* FIELDS */
+.field { margin-bottom: 2.5rem; }
+.field-label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  letter-spacing: .2em;
+  color: #ffffff;
+  margin-bottom: .6rem;
+}
+.field-hint {
+  font-size: 17px;
+  font-style: normal;
+  color: #bbb;
+  line-height: 1.8;
+  margin-bottom: .8rem;
+}
+input[type=text],
+input[type=email],
+input[type=date],
+textarea {
+  width: 100%;
+  background: #141414;
+  border: 1px solid #444;
+  border-radius: 0;
+  color: #f5f0e8;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color .2s;
+  -webkit-appearance: none;
+}
+input[type=text]:focus,
+input[type=email]:focus,
+input[type=date]:focus,
+textarea:focus { border-color: #888; }
+input::placeholder, textarea::placeholder { color: #666; font-style: normal; }
+input[type=date] { color-scheme: dark; }
+textarea { resize: vertical; min-height: 120px; line-height: 1.8; }
+
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+
+/* SUBGROUP LABEL */
+.col-group {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: .2em;
+  color: #888;
+  margin: 1.5rem 0 .8rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+/* CHECKBOXES */
+.check-group { display: flex; flex-direction: column; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #222;
+  cursor: pointer;
+}
+.check-item:last-child { border-bottom: none; }
+.check-item input[type=checkbox],
+.check-item input[type=radio] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border: 1px solid #666;
+  background: transparent;
+  margin-top: 4px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.check-item input:checked { border-color: #fff; background: #fff; }
+.check-item:hover input { border-color: #ccc; }
+.check-main { font-size: 21px; color: #f0ece4; line-height: 1.5; }
+.check-sub { display: block; font-size: 16px; color: #999; font-style: normal; margin-top: 3px; }
+
+/* PAYMENT */
+.payment {
+  background: #111;
+  border-top: 1px solid #3a3a3a;
+  border-bottom: 1px solid #3a3a3a;
+  padding: 4rem 3rem;
+  margin: 4rem 0;
+  text-align: center;
+}
+.payment-label {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: .3em;
+  color: #888;
+  margin-bottom: 1rem;
+}
+.payment-amount {
+  font-size: 64px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: .06em;
+  margin-bottom: .5rem;
+}
+.payment-note {
+  font-size: 18px;
+  font-style: normal;
+  color: #bbb;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+.payment-method {
+  font-size: 18px;
+  color: #ccc;
+  margin-bottom: .5rem;
+}
+.payment-method strong { color: #fff; font-weight: 400; }
+
+/* SUBMIT */
+.submit-btn {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 3rem auto 0;
+  background: transparent;
+  border: 1px solid #666;
+  color: #ddd;
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  letter-spacing: .25em;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.submit-btn:hover { border-color: #fff; color: #fff; }
+
+/* CLOSING */
+.closing { text-align: center; padding-top: 4rem; }
+.closing-line { font-size: 19px; font-style: normal; color: #bbb; margin-bottom: .4rem; }
+.closing-sig {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  letter-spacing: .15em;
+  color: #ffffff;
+  margin-top: 1.2rem;
+}
+
+@media(max-width: 600px) {
+  .row-2, .row-3 { grid-template-columns: 1fr; }
+  .payment { padding: 3rem 1.5rem; }
+  .body { padding: 0 1.5rem; }
+  .cover { padding: 3rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+<form class="form-wrap" action="https://formspree.io/f/xgoqjylk" method="POST">
+  <input type="hidden" name="_replyto" value="thesavagesage777@protonmail.com">
+  <input type="hidden" name="_subject" value="New Soul Oracle Transmission — Threshold Document Received">
+
+  <div class="cover">
+    <p class="cover-brand">The Savage Sage</p>
+    <h1 class="cover-title">Soul Oracle<br>Transmission</h1>
+    <p class="cover-sub">Bespoke Invocation &amp; Affirmation Sequence</p>
+    <div class="cover-rule">&#8212; &nbsp; &#8212;</div>
+    <p class="cover-intro">You are not filling in a form. You are opening a door.<br><br>What you share here will be held in complete confidentiality and woven with the full weight of my attention, craft, and care. Take your time. There are no wrong answers. The more you give me, the more precisely I can meet you.</p>
+  </div>
+
+  <div class="body">
+
+    <!-- I -->
+    <div class="section">
+      <p class="sec-num">I</p>
+      <h2 class="sec-title">The Vessel</h2>
+      <p class="sec-desc">Before I can build your transmission, I need to know who is standing at the threshold.</p>
+
+      <div class="row-2 field">
+        <div><label class="field-label">Full Name</label><input type="text" name="full_name" placeholder="Your full name"></div>
+        <div><label class="field-label">Preferred Name</label><input type="text" name="preferred_name" placeholder="What people call you"></div>
+      </div>
+      <div class="row-2 field">
+        <div><label class="field-label">Email</label><input type="email" name="email" placeholder="your@email.com"></div>
+        <div><label class="field-label">WhatsApp (optional)</label><input type="text" name="whatsapp" placeholder="+27..."></div>
+      </div>
+      <div class="row-2 field">
+        <div><label class="field-label">Country</label><input type="text" name="country" placeholder="Country"></div>
+        <div><label class="field-label">City (if comfortable)</label><input type="text" name="city" placeholder="City"></div>
+      </div>
+      <div class="field">
+        <p class="field-label">Birth Data</p>
+        <p class="field-hint">The more of this you give me, the more precisely I can draw your chart and align your transmission.</p>
+        <div class="row-3">
+          <div><label class="field-label">Date of Birth</label><input type="date" name="dob"></div>
+          <div><label class="field-label">Time of Birth</label><input type="text" name="birth_time" placeholder="Exact or approximate"></div>
+          <div><label class="field-label">Place of Birth</label><input type="text" name="birth_place" placeholder="City, Country"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- II -->
+    <div class="section">
+      <p class="sec-num">II</p>
+      <h2 class="sec-title">Your Celestial Architecture</h2>
+      <p class="sec-desc">Your astrology is a map of your psyche. I use it to understand where you are wired for power, where you are prone to contraction, and which goddess energies are already coded into your design. Leave blank what you do not know — I can draw the chart myself with your birth data.</p>
+
+      <p class="col-group">Western / Tropical</p>
+      <div class="row-3 field">
+        <div><label class="field-label">Sun Sign</label><input type="text" name="sun_sign" placeholder="e.g. Scorpio"></div>
+        <div><label class="field-label">Moon Sign</label><input type="text" name="moon_sign" placeholder="e.g. Cancer"></div>
+        <div><label class="field-label">Rising / Ascendant</label><input type="text" name="rising_sign" placeholder="e.g. Capricorn"></div>
+      </div>
+      <p class="col-group">Vedic / Sidereal (if you know it)</p>
+      <div class="row-3 field">
+        <div><label class="field-label">Rashi (Moon Sign)</label><input type="text" name="rashi" placeholder="e.g. Tula"></div>
+        <div><label class="field-label">Lagna (Ascendant)</label><input type="text" name="lagna" placeholder="e.g. Vrishchika"></div>
+        <div><label class="field-label">Current Mahadasha</label><input type="text" name="mahadasha" placeholder="e.g. Saturn Dasha"></div>
+      </div>
+      <div class="field">
+        <label class="field-label">Dominant Planetary Energy Right Now</label>
+        <p class="field-hint">Not necessarily your chart ruler. What planet or archetype do you feel most governed by in this season?</p>
+        <input type="text" name="dominant_planet" placeholder="e.g. Saturn, Venus, Pluto — or describe the feeling">
+      </div>
+      <div class="field">
+        <label class="field-label">Significant Transits or Eclipses Active for You</label>
+        <p class="field-hint">Include anything you know is active astrologically, even if you don't fully understand it.</p>
+        <textarea name="transits" placeholder="Anything relevant..."></textarea>
+      </div>
+    </div>
+
+    <!-- III -->
+    <div class="section">
+      <p class="sec-num">III</p>
+      <h2 class="sec-title">The Life Story</h2>
+      <p class="sec-desc">Your transmission will not be generic. I need the specific texture of your history. Not a polished CV, but the raw material of your actual life. Speak plainly. Protect nothing.</p>
+
+      <div class="field">
+        <label class="field-label">Describe Your Life in Three to Five Sentences</label>
+        <p class="field-hint">Not where you want to be. Where you actually are and have been.</p>
+        <textarea name="life_story" style="min-height:150px" placeholder="The truth of it..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">The Central Wound</label>
+        <p class="field-hint">The one that seems to recycle through different people and situations. The one you most want to be done with.</p>
+        <textarea name="central_wound" placeholder="Abandonment, invisibility, betrayal, unworthiness — name it in your own words."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">The Central Gift or Power</label>
+        <p class="field-hint">What do people always come to you for? What can you do that most people cannot? Even if you do not yet fully claim it, name it here.</p>
+        <textarea name="central_gift" placeholder="Even if you don't yet fully claim it..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Roles You Are Done Wearing</label>
+        <p class="field-hint">The caretaker. The peacekeeper. The one who stays small so others feel comfortable. Name the masks you are done wearing.</p>
+        <textarea name="roles_shedding" placeholder="Name them..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">The Women in Your Lineage</label>
+        <p class="field-hint">Mothers, grandmothers, great-grandmothers. What patterns or powers did they carry? What did they never get to say or be? Even fragments count.</p>
+        <textarea name="lineage" placeholder="What they carried, what they never said..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Your Relationship with Your Body</label>
+        <p class="field-hint">Have you been at war with it, estranged from it, learning to return? Has it carried illness, trauma, or been a source of power?</p>
+        <textarea name="body_relationship" placeholder="This will inform how I build language that lands in the body, not just the mind."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Your Relationship with the Feminine</label>
+        <p class="field-hint">Within yourself and in your life. Is she feared, reclaimed, unfamiliar, arriving?</p>
+        <textarea name="feminine_relationship" placeholder="No right answer. Just your honest landscape."></textarea>
+      </div>
+    </div>
+
+    <!-- IV -->
+    <div class="section">
+      <p class="sec-num">IV</p>
+      <h2 class="sec-title">The Threshold You Are Crossing</h2>
+      <p class="sec-desc">This is the most important section. Do not summarise. Do not protect me from the truth of it. I need the specific texture of what you are moving through.</p>
+
+      <div class="field">
+        <label class="field-label">What Is Currently Ending or Being Released</label>
+        <textarea name="ending" style="min-height:150px" placeholder="..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">What Is Beginning or Waiting to Be Claimed</label>
+        <textarea name="beginning" style="min-height:150px" placeholder="..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Where You Are Right Now</label>
+        <div class="check-group" style="margin-top:.8rem">
+          <label class="check-item"><input type="radio" name="threshold_pos" value="still_in_ending"><span><span class="check-main">Still in the ending — I am in grief, shock, or release</span><span class="check-sub">The old is not gone yet. I am still inside it.</span></span></label>
+          <label class="check-item"><input type="radio" name="threshold_pos" value="in_the_void"><span><span class="check-main">In the void — the old is gone, the new has not arrived</span><span class="check-sub">I am standing in the in-between. There is nothing to hold.</span></span></label>
+          <label class="check-item"><input type="radio" name="threshold_pos" value="on_threshold"><span><span class="check-main">On the threshold — I can see the new but have not stepped through</span><span class="check-sub">Something holds me at the edge.</span></span></label>
+          <label class="check-item"><input type="radio" name="threshold_pos" value="beginning_new"><span><span class="check-main">Beginning the new — I need language to anchor what is emerging</span><span class="check-sub">The new is arriving. I need words that make it real.</span></span></label>
+          <label class="check-item"><input type="radio" name="threshold_pos" value="multiple"><span class="check-main">Multiple places at once</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">Every Territory That Applies</label>
+        <div class="check-group" style="margin-top:.8rem">
+          <label class="check-item"><input type="checkbox" name="territory[]" value="divorce"><span class="check-main">Divorce or the end of a long partnership</span></label>
+          <label class="check-item"><input type="checkbox" name="territory[]" value="grief"><span class="check-main">Grief — death of a person, relationship, identity, or era</span></label>
+          <label class="check-item"><input type="checkbox" name="territory[]" value="career"><span class="check-main">Career collapse or reinvention</span></label>
+          <label class="check-item"><input type="checkbox" name="territory[]" value="motherhood"><span class="check-main">Motherhood — arrival, departure of children, ambivalence, loss</span></label>
+          <label class="check-item"><input type="checkbox" name="territory[]" value="health"><span class="check-main">Health crisis or physical threshold</span></label>
+          <label class="check-item"><input type="checkbox" name="territory[]" value="spiritual"><span class="check-main">Spiritual awakening or dark night of the soul</span></label>
+          <label class="check-item"><input type="checkbox" name="territory[]" value="identity"><span class="check-main">Reclaiming identity after years of self-abandonment</span></label>
+          <label class="check-item"><input type="checkbox" name="territory[]" value="financial"><span class="check-main">Financial collapse or rebuilding</span></label>
+          <label class="check-item"><input type="checkbox" name="territory[]" value="visibility"><span class="check-main">Claiming visibility and stepping into a new public or creative identity</span></label>
+          <label class="check-item"><input type="checkbox" name="territory[]" value="other"><span class="check-main">Something not listed here</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">The Fear Underneath</label>
+        <p class="field-hint">Not the surface fear. The one below it. What is the actual terror?</p>
+        <textarea name="fear" placeholder="e.g. That I am fundamentally unlovable and the proof is coming. That I am too damaged to build anything new."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">What This Transition Has Already Cost You</label>
+        <p class="field-hint">Relationships, identity, certainty, years. Name what has been surrendered so far.</p>
+        <textarea name="cost" placeholder="..."></textarea>
+      </div>
+    </div>
+
+    <!-- V -->
+    <div class="section">
+      <p class="sec-num">V</p>
+      <h2 class="sec-title">Shadow and Inner Landscape</h2>
+      <p class="sec-desc">A transmission that only reaches the parts of you that feel ready is a shallow transmission. I need to know what lives in the dark too.</p>
+
+      <div class="field">
+        <label class="field-label">What You Find Hardest to Accept in Yourself</label>
+        <p class="field-hint">The rage, the neediness, the ambition you judge as ugly, the part that wants to disappear.</p>
+        <textarea name="shadow" placeholder="..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">The Belief That Runs Deepest</label>
+        <p class="field-hint">The one that most sabotages you. The one beneath every collapse.</p>
+        <textarea name="core_belief" placeholder="e.g. That I am too much. That I am not enough. That love always leaves."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Your Inner Critic's Actual Voice</label>
+        <p class="field-hint">What does she say? What is her tone — cold, contemptuous, relentless? Give me a few of her actual lines.</p>
+        <textarea name="inner_critic" placeholder="Her lines, not a description of her..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Where You Most Often Betray Yourself</label>
+        <p class="field-hint">Saying yes when you mean no. Shrinking in certain rooms. Going silent when you should speak.</p>
+        <textarea name="self_betrayal" placeholder="..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">What Has Not Reached Deep Enough</label>
+        <p class="field-hint">In healing, in therapy, in practice — what has not reached deep enough?</p>
+        <textarea name="what_hasnt_worked" placeholder="e.g. Talk therapy helped me understand but not feel. Affirmations feel hollow."></textarea>
+      </div>
+    </div>
+
+    <!-- VI -->
+    <div class="section">
+      <p class="sec-num">VI</p>
+      <h2 class="sec-title">Your Nervous System</h2>
+      <p class="sec-desc">The transmission is built around how your body actually receives language. This section is not optional.</p>
+
+      <div class="field">
+        <label class="field-label">Sovereignty in the Body</label>
+        <p class="field-hint">When you feel most grounded and sovereign, what does that feel like? Locate it. Describe the sensation, not the concept.</p>
+        <textarea name="sovereignty_body" placeholder="The body's specific language of power..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Fear in the Body</label>
+        <p class="field-hint">When you are in fear or contraction, what does that feel like? Tightness in the throat, a hollow in the stomach.</p>
+        <textarea name="fear_body" placeholder="The body's specific language of fear..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">What You Need These Words to Do</label>
+        <div class="check-group" style="margin-top:.8rem">
+          <label class="check-item"><input type="checkbox" name="need[]" value="anchor"><span class="check-main">Anchor me — I need to feel still and rooted</span></label>
+          <label class="check-item"><input type="checkbox" name="need[]" value="ignite"><span class="check-main">Ignite me — I need to feel power, courage, fire</span></label>
+          <label class="check-item"><input type="checkbox" name="need[]" value="open"><span class="check-main">Open me — I need permission to grieve, feel, release</span></label>
+          <label class="check-item"><input type="checkbox" name="need[]" value="claim"><span class="check-main">Claim me — I need language that calls me forward into the new</span></label>
+          <label class="check-item"><input type="checkbox" name="need[]" value="hold"><span class="check-main">Hold me — I need to feel witnessed and not alone</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">How to Receive Your Affirmations</label>
+        <div class="check-group" style="margin-top:.8rem">
+          <label class="check-item"><input type="radio" name="aff_pov" value="first_person"><span class="check-main">First person — I AM (you speak them as yourself)</span></label>
+          <label class="check-item"><input type="radio" name="aff_pov" value="second_person"><span class="check-main">Second person — YOU ARE (spoken to you, as if received from another)</span></label>
+          <label class="check-item"><input type="radio" name="aff_pov" value="both"><span class="check-main">Both — I want to experience them from both positions</span></label>
+          <label class="check-item"><input type="radio" name="aff_pov" value="not_sure"><span class="check-main">Not sure — let me decide after I see examples</span></label>
+        </div>
+        <p class="field-hint" style="margin-top:1rem">Not sure how this sounds? Watch an example: <a href="https://youtu.be/nF2ZdfI8MK0" style="color:#bbb">youtu.be/nF2ZdfI8MK0</a></p>
+      </div>
+      <div class="field">
+        <label class="field-label">How to Receive Your Transmission</label>
+        <div class="check-group" style="margin-top:.8rem">
+          <label class="check-item"><input type="checkbox" name="delivery[]" value="audio"><span class="check-main">Audio recording (voice and sound)</span></label>
+          <label class="check-item"><input type="checkbox" name="delivery[]" value="video"><span class="check-main">Video with visuals, uploaded privately to YouTube</span></label>
+          <label class="check-item"><input type="checkbox" name="delivery[]" value="written"><span class="check-main">Written script only</span></label>
+          <label class="check-item"><input type="checkbox" name="delivery[]" value="all"><span class="check-main">All three</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">Language That Lands Wrong</label>
+        <p class="field-hint">Words, tones, or phrases that feel hollow, triggering, or off. I need to know what to avoid.</p>
+        <textarea name="language_wrong" placeholder="e.g. I cannot hear 'surrender' without resistance. 'You are enough' feels like a lie right now."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Language That Has Actually Cut Through</label>
+        <p class="field-hint">A line from a book, a conversation, a song, a prayer — whatever has actually reached you before.</p>
+        <textarea name="language_right" placeholder="..."></textarea>
+      </div>
+    </div>
+
+    <!-- VII -->
+    <div class="section">
+      <p class="sec-num">VII</p>
+      <h2 class="sec-title">Your Sacred Ally</h2>
+      <p class="sec-desc">If a goddess, archetype, or divine presence is already calling to you for this crossing, name her. If you have no one specific, I will identify who is most aligned with your threshold. Either way is complete.</p>
+
+      <div class="field">
+        <label class="field-label">Is There a Goddess Already Present</label>
+        <input type="text" name="goddess_named" placeholder="Name her, or leave blank — I will find her for you.">
+      </div>
+      <div class="field">
+        <label class="field-label">Energies That Resonate</label>
+        <p class="field-hint">Select all that feel true. You may need more than one.</p>
+        <div class="check-group" style="margin-top:.8rem">
+          <label class="check-item"><input type="checkbox" name="archetype[]" value="destroyer"><span><span class="check-main">The Destroyer — fierce, sovereign, burning away what must die</span><span class="check-sub">Kali, Sekhmet, Pele, Durga</span></span></label>
+          <label class="check-item"><input type="checkbox" name="archetype[]" value="guide"><span><span class="check-main">The Guide at the Threshold — illuminating the dark crossing</span><span class="check-sub">Hekate, Persephone, Isis, Inanna</span></span></label>
+          <label class="check-item"><input type="checkbox" name="archetype[]" value="protector"><span><span class="check-main">The Fierce Protector — unwilling to be diminished</span><span class="check-sub">Durga, Athena, The Morrigan, Sekhmet</span></span></label>
+          <label class="check-item"><input type="checkbox" name="archetype[]" value="sovereign"><span><span class="check-main">The Lover and the Sovereign — reclaiming desire, beauty, self-possession</span><span class="check-sub">Aphrodite, Hathor, Oshun, Lalita</span></span></label>
+          <label class="check-item"><input type="checkbox" name="archetype[]" value="grief_keeper"><span><span class="check-main">The Grief Keeper — who sanctifies mourning and holds the underworld</span><span class="check-sub">Hekate, Kali, Ereshkigal, Mary Magdalene</span></span></label>
+          <label class="check-item"><input type="checkbox" name="archetype[]" value="wild"><span><span class="check-main">The Wild One — untameable, instinctual, primal</span><span class="check-sub">Artemis, Lilith, Baba Yaga</span></span></label>
+          <label class="check-item"><input type="checkbox" name="archetype[]" value="creatrix"><span><span class="check-main">The Creatrix — the mother of new worlds, the builder</span><span class="check-sub">Nut, Coatlicue, Tiamat, Gaia</span></span></label>
+          <label class="check-item"><input type="checkbox" name="archetype[]" value="not_sure"><span class="check-main">I am not sure — trust your read of what I need</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">Archetypes You Have Worked with Before</label>
+        <p class="field-hint">Name her and describe the nature of the relationship — in ritual, in dream, in creative work, or in your own psyche.</p>
+        <textarea name="archetype_history" placeholder="..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Any Aversion or Resistance</label>
+        <p class="field-hint">I will not work with energies that create obstacles. This is important information.</p>
+        <textarea name="aversion" placeholder="e.g. Anything associated with motherhood feels like a closed door right now."></textarea>
+      </div>
+    </div>
+
+    <!-- VIII -->
+    <div class="section">
+      <p class="sec-num">VIII</p>
+      <h2 class="sec-title">Your Creative and Sensory World</h2>
+      <p class="sec-desc">The most potent transmission is built from your own symbolic vocabulary. What you find beautiful, sacred, or resonant tells me everything.</p>
+
+      <div class="field">
+        <label class="field-label">What Makes You Feel Most Alive</label>
+        <p class="field-hint">Three to five things in the physical world. Salt water. The smell of night air. A fire you can look into. Be specific — I am building imagery from your answers.</p>
+        <textarea name="alive" placeholder="..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">An Image or Symbol Active for You Right Now</label>
+        <p class="field-hint">A painting, a piece of writing, a photograph, a dream image. Something that keeps appearing in your inner life.</p>
+        <textarea name="symbol" placeholder="..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">The Season or Landscape Inside You Right Now</label>
+        <input type="text" name="inner_season" placeholder="e.g. Late winter. A burning field. The moment just before dawn.">
+      </div>
+      <div class="field">
+        <label class="field-label">Music That Feels Like the Emotional Truth of This Threshold</label>
+        <p class="field-hint">One song, or a few. Any genre. I want to hear what your grief or your hunger sounds like.</p>
+        <textarea name="music" placeholder="..."></textarea>
+      </div>
+    </div>
+
+    <!-- IX -->
+    <div class="section">
+      <p class="sec-num">IX</p>
+      <h2 class="sec-title">Sacred Timing</h2>
+      <p class="sec-desc">Optional but worth considering.</p>
+
+      <div class="field">
+        <label class="field-label">A Date, Moon Phase, or Threshold to Align This To</label>
+        <p class="field-hint">A birthday, an equinox, an anniversary, a date you are moving toward.</p>
+        <textarea name="sacred_timing" placeholder="..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">Anything This Transmission Must Arrive Before</label>
+        <input type="text" name="deadline" placeholder="e.g. A court date. A departure. A conversation I need to have.">
+      </div>
+    </div>
+
+    <!-- X -->
+    <div class="section">
+      <p class="sec-num">X</p>
+      <h2 class="sec-title">What I Have Not Asked</h2>
+      <p class="sec-desc">A threshold document can only hold so much. What has not been touched that belongs here?</p>
+
+      <div class="field">
+        <label class="field-label">Anything Else That Belongs in the Weaving</label>
+        <p class="field-hint">A dream, a fear, a detail, a moment — nothing is too small and nothing is too strange.</p>
+        <textarea name="anything_else" style="min-height:180px" placeholder="This space is yours."></textarea>
+      </div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="payment">
+      <p class="payment-label">Your Investment</p>
+      <p class="payment-amount">$333.33</p>
+      <p class="payment-note">Payment initiates the work.<br>Your transmission will be delivered within 7 to 14 days of payment confirmation.</p>
+      <p class="payment-method"><strong>Bank Transfer (ZAR):</strong> L Pieters &nbsp;|&nbsp; Capitec Savings &nbsp;|&nbsp; 2050578454 &nbsp;|&nbsp; SWIFT: CABLZAJJ</p>
+      <p class="payment-method"><strong>PayPal:</strong> @thesavagesage</p>
+      <div style="max-width:500px;margin:2.5rem auto 0;text-align:left">
+        <div class="row-2 field">
+          <div><label class="field-label">Payment Reference</label><input type="text" name="payment_ref" placeholder="Your reference or confirmation"></div>
+          <div><label class="field-label">Date</label><input type="date" name="payment_date"></div>
+        </div>
+        <div class="field">
+          <label class="field-label">Signature (your full name)</label>
+          <input type="text" name="signature" placeholder="Type your name as signature">
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submit-btn">Submit Your Threshold Document</button>
+
+    <div class="closing">
+      <p class="closing-line">Everything you share here is held in complete confidentiality.</p>
+      <p class="closing-line">Your story, your threshold, your name — sacred and sealed.</p>
+      <p class="closing-line" style="margin-top:1.5rem">With fierce love &amp; devotion,</p>
+      <p class="closing-sig">The Savage Sage</p>
+    </div>
+
+  </div>
+</form>
+
+<!-- THANK YOU MESSAGE -->
+<div id="thankyou" style="display:none; text-align:center; padding: 8rem 2rem; max-width:600px; margin:0 auto; font-family:'EB Garamond', Georgia, serif; color:#f5f0e8;">
+  <p style="font-family:'Cinzel',serif; font-size:13px; letter-spacing:.35em; color:#aaa; margin-bottom:2rem;">The Savage Sage</p>
+  <h2 style="font-size:clamp(36px,5vw,52px); font-weight:400; letter-spacing:.1em; color:#ffffff; line-height:1.2; margin-bottom:1.5rem;">The Door Has Opened</h2>
+  <div style="color:#555; font-size:22px; letter-spacing:.5em; margin-bottom:2rem;">&#8212; &nbsp; &#8212;</div>
+  <p style="font-size:20px; color:#ccc; line-height:2; margin-bottom:1.5rem;">Your threshold document has been received and is held in complete confidence.</p>
+  <p style="font-size:20px; color:#ccc; line-height:2; margin-bottom:3rem;">I will meet you there with the full weight of my attention, craft, and care. Your transmission will arrive within 7 to 14 days of payment confirmation.</p>
+  <p style="font-size:18px; font-style:italic; color:#888; margin-bottom:0.4rem;">With fierce love &amp; devotion,</p>
+  <p style="font-family:'Cinzel',serif; font-size:22px; letter-spacing:.15em; color:#ffffff; margin-top:0.8rem;">The Savage Sage</p>
+</div>
+
+<script>
+  const form = document.querySelector('form');
+  const btn = document.getElementById('submit-btn');
+  const thankyou = document.getElementById('thankyou');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        form.style.transition = 'opacity 0.5s ease';
+        form.style.opacity = '0';
+        setTimeout(() => {
+          form.style.display = 'none';
+          thankyou.style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 500);
+      } else {
+        btn.textContent = 'Something went wrong — please try again';
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
+    } catch(err) {
+      btn.textContent = 'Network error — please try again';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    }
+  });
+</script>
+</body>
+</html>
